@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="NEXORA แพลตฟอร์มรวมเครื่องมือดิจิทัลฟรี เครื่องมือออนไลน์สำหรับทุกคน">
+<title>NEXORA — Digital Tools Platform</title>
+
+<style>
+:root {
+  --bg:#080b12;
+  --panel:#111725;
+  --panel2:#151e30;
+  --border:#27334a;
+  --text:#edf0fa;
+  --muted:#99a6bc;
+  --purple:#9185ff;
+  --cyan:#54dcf5;
+  --green:#59dba5;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+a {color:var(--purple);text-decoration:none}
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px 6%;
+  background:#0b101bdF;
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.logo {
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:var(--purple);
+}
+nav {
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+nav a {
+  color:var(--muted);
+  font-size:13px;
+}
+nav a:hover {color:white}
+.hero {
+  text-align:center;
+  padding:85px 20px 65px;
+  background:
+  radial-gradient(ellipse at 50% 0%,#30276a 0%,transparent 65%);
+}
+.tag {
+  color:var(--cyan);
+  font-size:12px;
+  letter-spacing:4px;
+}
+.hero h1 {
+  font-size:clamp(42px,9vw,76px);
+  margin:20px 0 10px;
+  line-height:1.1;
+}
+.hero h1 span {
+  color:var(--purple);
+  text-shadow:0 0 30px #8073ff66;
+}
+.hero p {
+  color:var(--muted);
+  line-height:1.9;
+}
+.primary-btn,.btn {
+  border:0;
+  border-radius:10px;
+  padding:12px 18px;
+  background:linear-gradient(120deg,#6859df,#9283ff);
+  color:white;
+  font-weight:700;
+}
+.primary-btn {margin-top:18px}
+.btn:hover,.primary-btn:hover {filter:brightness(1.15)}
+.btn.secondary {
+  background:#222e44;
+  border:1px solid var(--border);
+}
+.btn.danger {background:#87384c}
+.container {
+  width:min(1100px,92%);
+  margin:auto;
+  padding:25px 0 70px;
+}
+.section {
+  margin:42px 0;
+  scroll-margin-top:85px;
+}
+.section-heading {
+  margin-bottom:20px;
+}
+.section-heading h2 {margin:0 0 7px}
+.section-heading p {
+  color:var(--muted);
+  font-size:13px;
+}
+.search-box {margin:25px 0}
+.field {
+  width:100%;
+  background:#090f1b;
+  color:white;
+  border:1px solid var(--border);
+  padding:13px 14px;
+  border-radius:10px;
+  outline:none;
+  margin:6px 0 12px;
+}
+.field:focus {
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px #9185ff22;
+}
+textarea.field {min-height:105px;resize:vertical}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:16px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+  min-width:0;
+}
+.tool-card {
+  transition:.2s;
+}
+.tool-card:hover {
+  transform:translateY(-3px);
+  border-color:#7165c8;
+}
+.tool-card h3 {margin:10px 0 5px}
+.tool-card p,.muted {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+.icon {font-size:28px}
+.result {
+  background:#1b2140;
+  color:#c3bcff;
+  padding:13px;
+  margin-top:12px;
+  border-radius:10px;
+  overflow-wrap:anywhere;
+}
+.note,.task {
+  background:#0c1320;
+  border:1px solid var(--border);
+  padding:13px;
+  border-radius:10px;
+  margin-top:10px;
+  overflow-wrap:anywhere;
+}
+.note small,.task small {
+  color:var(--muted);
+  display:block;
+  margin-top:7px;
+}
+.row {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+.row .field {flex:1;min-width:120px}
+.small-btn {
+  border:0;
+  border-radius:8px;
+  padding:8px 12px;
+  color:white;
+  background:#293750;
+  margin-top:8px;
+}
+.empty {
+  color:var(--muted);
+  font-size:13px;
+}
+.ad-slot {
+  text-align:center;
+  border:1px dashed #46516a;
+  background:#0e1420;
+  color:#8e9ab0;
+  padding:24px 12px;
+  border-radius:13px;
+  font-size:12px;
+}
+.premium {
+  background:linear-gradient(135deg,#1b1940,#111b2b);
+  border-color:#6255b4;
+}
+.premium h3 {color:#c0b7ff}
+.price {
+  font-size:27px;
+  font-weight:800;
+  margin:12px 0;
+}
+.stat {
+  font-size:25px;
+  color:var(--cyan);
+  font-weight:800;
+}
+footer {
+  border-top:1px solid var(--border);
+  padding:30px 15px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+.hidden {display:none!important}
+#toast {
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#29234d;
+  color:white;
+  padding:12px 18px;
+  border-radius:10px;
+  z-index:30;
+  display:none;
+  max-width:90%;
+  text-align:center;
+}
+@media(max-width:600px) {
+  header {padding:13px 4%}
+  .logo {font-size:20px}
+  nav {gap:10px}
+  nav a {font-size:11px}
+  .hero {padding:65px 15px 50px}
+  .container {width:92%}
+  .grid {grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="#">NEXORA.</a>
+  <nav>
+    <a href="#tools">เครื่องมือ</a>
+    <a href="#ai">AI</a>
+    <a href="#premium">Premium</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="tag">YOUR DIGITAL WORLD</div>
+  <h1>BUILD YOUR<br><span>FUTURE.</span></h1>
+  <p>
+    พื้นที่รวมเครื่องมือดิจิทัล<br>
+    ทำงานง่ายขึ้น เรียนรู้ได้ทุกวัน ฟรี
+  </p>
+  <a href="#tools">
+    <button class="primary-btn">EXPLORE TOOLS →</button>
+  </a>
+</section>
+
+<main class="container">
+
+  <section class="section" id="tools">
+    <div class="section-heading">
+      <h2>⚡ Digital Tools</h2>
+      <p>เครื่องมือออนไลน์ที่พร้อมใช้งาน</p>
+    </div>
+
+    <input class="field" id="toolSearch"
+      placeholder="🔍 ค้นหาเครื่องมือ..."
+      oninput="filterTools()">
+
+    <div class="grid" id="toolGrid">
+
+      <a class="card tool-card" href="#calculator"
+         data-name="เครื่องคิดเลข calculator คำนวณ">
+        <div class="icon">🧮</div>
+        <h3>Smart Calculator</h3>
+        <p>คำนวณตัวเลขและสมการพื้นฐาน</p>
+      </a>
+
+      <a class="card tool-card" href="#analyzer"
+         data-name="นับคำ ตัวอักษร text analyzer">
+        <div class="icon">🔤</div>
+        <h3>Text Analyzer</h3>
+        <p>วิเคราะห์จำนวนคำและตัวอักษร</p>
+      </a>
+
+      <a class="card tool-card" href="#notes"
+         data-name="สมุดบันทึก notes">
+        <div class="icon">📝</div>
+        <h3>Personal Notes</h3>
+        <p>บันทึกข้อความไว้ในอุปกรณ์</p>
+      </a>
+
+      <a class="card tool-card" href="#planner"
+         data-name="วางแผน งาน planner task">
+        <div class="icon">📅</div>
+        <h3>Task Planner</h3>
+        <p>จัดการรายการงานและสิ่งที่ต้องทำ</p>
+      </a>
+
+      <a class="card tool-card" href="#ai"
+         data-name="AI chatbot ผู้ช่วย">
+        <div class="icon">🤖</div>
+        <h3>Mini AI</h3>
+        <p>ผู้ช่วยตอบข้อความแบบพื้นฐาน</p>
+      </a>
+
+      <a class="card tool-card" href="#game"
+         data-name="เกม คณิตศาสตร์ game">
+        <div class="icon">🎮</div>
+        <h3>Brain Game</h3>
+        <p>เกมฝึกสมองและคณิตศาสตร์</p>
+      </a>
+
+    </div>
+    <p id="noTools" class="empty hidden">ไม่พบเครื่องมือที่ค้นหา</p>
+  </section>
+
+  <section class="section" id="calculator">
+    <div class="section-heading">
+      <h2>🧮 Smart Calculator</h2>
+      <p>รองรับ + - × ÷ วงเล็บ และเลขยกกำลัง</p>
+    </div>
+    <div class="card">
+      <input class="field" id="calcInput"
+        placeholder="ตัวอย่าง 100 + 50 * 2">
+      <button class="btn" onclick="runCalc()">คำนวณ</button>
+      <div id="calcResult" class="result hidden"></div>
+    </div>
+  </section>
+
+  <section class="section" id="analyzer">
+    <div class="section-heading">
+      <h2>🔤 Text Analyzer</h2>
+      <p>เครื่องมือนับคำและตัวอักษร</p>
+    </div>
+    <div class="card">
+      <textarea class="field" id="textInput"
+        placeholder="วางข้อความที่ต้องการวิเคราะห์..."
+        oninput="analyzeText()"></textarea>
+      <div class="grid">
+        <div class="card">
+          <div class="stat" id="charCount">0</div>
+          <small class="muted">ตัวอักษร</small>
+        </div>
+        <div class="card">
+          <div class="stat" id="wordCount">0</div>
+          <small class="muted">คำที่คั่นด้วยช่องว่าง</small>
+        </div>
+        <div class="card">
+          <div class="stat" id="lineCount">0</div>
+          <small class="muted">บรรทัด</small>
+        </div>
+      </div>
+      <button class="btn secondary" onclick="clearText()">ล้างข้อความ</button>
+    </div>
+  </section>
+
+  <section class="section" id="notes">
+    <div class="section-heading">
+      <h2>📝 Personal Notes</h2>
+      <p>สมุดบันทึกส่วนตัวบนอุปกรณ์นี้</p>
+    </div>
+    <div class="card">
+      <textarea class="field" id="noteInput"
+        placeholder="เขียนไอเดียหรือข้อความที่ต้องการบันทึก..."></textarea>
+      <button class="btn" onclick="addNote()">บันทึกข้อความ</button>
+      <div id="noteList"></div>
+    </div>
+  </section>
+
+  <section class="section" id="planner">
+    <div class="section-heading">
+      <h2>📅 Task Planner</h2>
+      <p>จัดระเบียบงานของคุณ</p>
+    </div>
+    <div class="card">
+      <input class="field" id="taskInput"
+        placeholder="เพิ่มรายการที่ต้องทำ...">
+      <button class="btn" onclick="addTask()">เพิ่มรายการ</button>
+      <div id="taskList"></div>
+    </div>
+  </section>
+
+  <section class="section" id="ai">
+    <div class="section-heading">
+      <h2>🤖 Mini AI Assistant</h2>
+      <p>ทดลองผู้ช่วยตอบข้อความเบื้องต้น</p>
+    </div>
+    <div class="card">
+      <div class="muted">
+        เวอร์ชันนี้ใช้กฎและคำสำคัญ ไม่ใช่โมเดล AI จริง
+      </div>
+      <div id="chatBox" class="result">
+        AI: สวัสดีครับ ผมคือ Mini AI มีอะไรให้ช่วยไหม?
+      </div>
+      <input class="field" id="chatInput"
+        placeholder="พิมพ์ข้อความ..."
+        onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="btn" onclick="sendChat()">ส่งข้อความ</button>
+      <button class="btn secondary" onclick="clearChat()">ล้างแชต</button>
+    </div>
+  </section>
+
+  <section class="section" id="game">
+    <div class="section-heading">
+      <h2>🎮 Brain Game</h2>
+      <p>ฝึกคิดเลขและสะสมคะแนน</p>
+    </div>
+    <div class="card">
+      <div class="muted">คำถามคณิตศาสตร์</div>
+      <h2 id="question">กดเริ่มเกมเพื่อเล่น</h2>
+      <input class="field" id="gameAnswer"
+        type="number" placeholder="คำตอบ">
+      <button class="btn" onclick="startGame()">เริ่มเกมใหม่</button>
+      <button class="btn secondary" onclick="checkAnswer()">ตอบ</button>
+      <div id="gameResult" class="result">
+        คะแนน: 0
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="premium">
+    <div class="section-heading">
+      <h2>👑 NEXORA Premium</h2>
+      <p>พื้นที่เตรียมพร้อมสำหรับบริการในอนาคต</p>
+    </div>
+    <div class="card premium">
+      <div class="tag">COMING IN THE FUTURE</div>
+      <h3>Unlock More Possibilities</h3>
+      <div class="price">PREMIUM</div>
+      <p>
+        เตรียมพบกับเครื่องมือเพิ่มเติม
+        ประสบการณ์ใช้งานที่หลากหลาย
+        และฟีเจอร์พิเศษในอนาคต
+      </p>
+      <button class="btn secondary"
+        onclick="toast('ระบบสมาชิกยังไม่เปิดให้บริการ')">
+        ยังไม่เปิดให้บริการ
+      </button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <h2>📢 Advertisement</h2>
+      <p>พื้นที่เตรียมพร้อมสำหรับโฆษณา</p>
+    </div>
+    <div class="ad-slot">
+      พื้นที่โฆษณา NEXORA<br>
+      ยังไม่มีโฆษณาที่เปิดใช้งาน
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="card">
+      <h3>🌐 About NEXORA</h3>
+      <p class="muted">
+        NEXORA คือแพลตฟอร์มเครื่องมือดิจิทัล
+        ที่มุ่งเน้นการเรียนรู้และการใช้งาน
+        เครื่องมือออนไลน์อย่างสะดวก
+      </p>
+      <p class="muted">
+        เว็บไซต์นี้ยังอยู่ในช่วงพัฒนา
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>NEXORA.</strong><br>
+  YOUR DIGITAL WORLD<br>
+  © 2026 NEXORA. All rights reserved.<br>
+  Made with HTML, CSS & JavaScript.
+</footer>
+
+<div id="toast"></div>
+
+<script>
+// ============================
+// STORAGE
+// ============================
+
+function loadData(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function saveData(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    toast("ไม่สามารถบันทึกข้อมูลได้");
+    return false;
+  }
+}
+
+// ============================
+// NOTIFICATION
+// ============================
+
+let toastTimer;
+
+function toast(message) {
+  const box = document.getElementById("toast");
+  box.textContent = message;
+  box.style.display = "block";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    box.style.display = "none";
+  }, 2500);
+}
+
+// ============================
+// TOOL SEARCH
+// ============================
+
+function filterTools() {
+  const q = document.getElementById("toolSearch")
+    .value.toLowerCase().trim();
+
+  const cards = document.querySelectorAll(".tool-card");
+  let count = 0;
+
+  cards.forEach(card => {
+    const match = (
+      card.dataset.name + " " + card.textContent
+    ).toLowerCase().includes(q);
+
+    card.classList.toggle("hidden", !match);
+    if (match) count++;
+  });
+
+  document.getElementById("noTools")
+    .classList.toggle("hidden", count > 0);
+}
+
+// ============================
+// SAFE CALCULATOR
+// ============================
+
+function evaluateMath(source) {
+  const tokens = source.match(
+    /\d+(?:\.\d+)?|[()+\-*/%]/g
+  );
+
+  if (!tokens || tokens.join("") !== source.replace(/\s/g,"")) {
+    throw Error("รูปแบบสมการไม่ถูกต้อง");
+  }
+
+  let pos = 0;
+
+  function expression() {
+    let value = term();
+
+    while (tokens[pos] === "+" || tokens[pos] === "-") {
+      const op = tokens[pos++];
+      const right = term();
+      value = op === "+" ? value + right : value - right;
+    }
+    return value;
+  }
+
+  function term() {
+    let value = power();
+
+    while (["*","/","%"].includes(tokens[pos])) {
+      const op = tokens[pos++];
+      const right = power();
+
+      if ((op === "/" || op === "%") && right === 0) {
+        throw Error("ไม่สามารถหารด้วยศูนย์ได้");
+      }
+
+      if (op === "*") value *= right;
+      if (op === "/") value /= right;
+      if (op === "%") value %= right;
+    }
+    return value;
+  }
+
+  function power() {
+    let value = unary();
+
+    if (tokens[pos] === "^") {
+      throw Error("ใช้เครื่องหมายยกกำลังแบบ ^ ไม่ได้");
+    }
+
+    return value;
+  }
+
+  function unary() {
+    if (tokens[pos] === "-") {
+      pos++;
+      return -unary();
+    }
+    if (tokens[pos] === "+") {
+      pos++;
+      return unary();
+    }
+    return atom();
+  }
+
+  function atom() {
+    if (tokens[pos] === "(") {
+      pos++;
+      const value = expression();
+
+      if (tokens[pos] !== ")") {
+        throw Error("วงเล็บไม่ครบ");
+      }
+      pos++;
+      return value;
+    }
+
+    const value = Number(tokens[pos++]);
+
+    if (!Number.isFinite(value)) {
+      throw Error("ตัวเลขไม่ถูกต้อง");
+    }
+    return value;
+  }
+
+  const result = expression();
+
+  if (pos !== tokens.length || !Number.isFinite(result)) {
+    throw Error("สมการไม่ถูกต้อง");
+  }
+
+  if (Math.abs(result) > 1e100) {
+    throw Error("ผลลัพธ์ใหญ่เกินไป");
+  }
+
+  return result;
+}
+
+function runCalc() {
+  const input = document.getElementById("calcInput").value.trim();
+  const output = document.getElementById("calcResult");
+
+  output.classList.remove("hidden");
+
+  try {
+    if (!input || input.length > 100) {
+      throw Error("กรุณากรอกสมการ");
+    }
+
+    output.textContent = "ผลลัพธ์: " +
+      evaluateMath(input).toLocaleString("th-TH");
+  } catch (error) {
+    output.textContent = error.message;
+  }
+}
+
+// ============================
+// TEXT ANALYZER
+// ============================
+
+function analyzeText() {
+  const text = document.getElementById("textInput").value;
+
+  document.getElementById("charCount").textContent =
+    text.length;
+
+  document.getElementById("wordCount").textContent =
+    text.trim() ? text.trim().split(/\s+/).length : 0;
+
+  document.getElementById("lineCount").textContent =
+    text ? text.split(/\r\n|\r|\n/).length : 0;
+}
+
+function clearText() {
+  document.getElementById("textInput").value = "";
+  analyzeText();
+}
+
+// ============================
+// NOTES
+// ============================
+
+let notes = loadData("nexora_notes", []);
+
+function renderNotes() {
+  const list = document.getElementById("noteList");
+  list.replaceChildren();
+
+  if (!notes.length) {
+    const p = document.createElement("p");
+    p.className = "empty";
+    p.textContent = "ยังไม่มีบันทึก";
+    list.appendChild(p);
+    return;
+  }
+
+  notes.forEach((note, index) => {
+    const box = document.createElement("div");
+    box.className = "note";
+
+    const content = document.createElement("div");
+    content.textContent = note.text;
+
+    const date = document.createElement("small");
+    date.textContent = note.date;
+
+    const del = document.createElement("button");
+    del.className = "small-btn";
+    del.textContent = "ลบ";
+    del.onclick = () => {
+      notes.splice(index, 1);
+      saveData("nexora_notes", notes);
+      renderNotes();
+    };
+
+    box.append(content, date, del);
+    list.appendChild(box);
+  });
+}
+
+function addNote() {
+  const input = document.getElementById("noteInput");
+  const text = input.value.trim();
+
+  if (!text) return toast("กรุณาเขียนข้อความก่อน");
+  if (text.length > 3000) return toast("ข้อความยาวเกินไป");
+  if (notes.length >= 100) return toast("บันทึกเต็มแล้ว");
+
+  notes.unshift({
+    text,
+    date: new Date().toLocaleString("th-TH")
+  });
+
+  if (saveData("nexora_notes", notes)) {
+    input.value = "";
+    renderNotes();
+    toast("บันทึกสำเร็จ");
+  }
+}
+
+// ============================
+// TASK PLANNER
+// ============================
+
+let tasks = loadData("nexora_tasks", []);
+
+function renderTasks() {
+  const list = document.getElementById("taskList");
+  list.replaceChildren();
+
+  if (!tasks.length) {
+    const p = document.createElement("p");
+    p.className = "empty";
+    p.textContent = "ยังไม่มีรายการงาน";
+    list.appendChild(p);
+    return;
+  }
+
+  tasks.forEach((task, index) => {
+    const box = document.createElement("div");
+    box.className = "task";
+
+    const label = document.createElement("label");
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = task.done;
+    check.style.width = "auto";
+    check.onchange = () => {
+      tasks[index].done = check.checked;
+      saveData("nexora_tasks", tasks);
+      renderTasks();
+    };
+
+    const text = document.createElement("span");
+    text.textContent = " " + task.text;
+    if (task.done) text.style.textDecoration = "line-through";
+
+    label.append(check, text);
+
+    const del = document.createElement("button");
+    del.className = "small-btn";
+    del.textContent = "ลบ";
+    del.onclick = () => {
+      tasks.splice(index, 1);
+      saveData("nexora_tasks", tasks);
+      renderTasks();
+    };
+
+    box.append(label, del);
+    list.appendChild(box);
+  });
+}
+
+function addTask() {
+  const input = document.getElementById("taskInput");
+  const text = input.value.trim();
+
+  if (!text) return toast("กรุณากรอกรายการ");
+  if (text.length > 200) return toast("รายการยาวเกินไป");
+  if (tasks.length >= 100) return toast("รายการเต็มแล้ว");
+
+  tasks.push({text, done:false});
+
+  if (saveData("nexora_tasks", tasks)) {
+    input.value = "";
+    renderTasks();
+    toast("เพิ่มรายการแล้ว");
+  }
+}
+
+// ============================
+// MINI AI DEMO
+// ============================
+
+function aiReply(message) {
+  const text = message.toLowerCase();
+
+  if (text.includes("สวัสดี")) {
+    return "สวัสดีครับ! ยินดีต้อนรับสู่ NEXORA";
+  }
+  if (text.includes("ชื่ออะไร")) {
+    return "ผมคือ Mini AI ผู้ช่วยของ NEXORA ครับ";
+  }
+  if (text.includes("เวลา")) {
+    return "เวลาตอนนี้คือ " +
+      new Date().toLocaleTimeString("th-TH");
+  }
+  if (text.includes("ทำอะไรได้")) {
+    return "ผมช่วยตอบข้อความเบื้องต้นได้ และคุณสามารถใช้เครื่องมืออื่นใน NEXORA ได้ครับ";
+  }
+  if (text.includes("ขอบคุณ")) {
+    return "ยินดีเสมอครับ 😊";
+  }
+  if (text.includ
