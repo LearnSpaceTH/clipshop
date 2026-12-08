@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#090d1b">
   <meta name="description" content="NEXORA Learning Studio พื้นที่เรียนรู้และฝึกทักษะสำหรับนักเรียน ม.1–ม.6">
   <title>NEXORA Learning Studio</title>
@@ -28,8 +30,8 @@
           <h1>เรียนรู้ให้ไกลกว่าเดิม<br><span>ไปในแบบของคุณ</span></h1>
           <p>NEXORA คือพื้นที่ฝึกทักษะ ทดลอง และติดตามพัฒนาการ เริ่มต้นได้ฟรี ไม่ต้องสมัครสมาชิก</p>
           <div class="hero-actions">
-            <button class="btn primary" data-go="learn">เริ่มเรียนรู้ <span>→</span></button>
-            <button class="btn ghost" data-go="lab">เข้าสู่ห้องทดลอง</button>
+            <button class="btn primary" type="button" data-go="learn">เริ่มเรียนรู้ <span>→</span></button>
+            <button class="btn ghost" type="button" data-go="lab">เข้าสู่ห้องทดลอง</button>
           </div>
         </div>
         <div class="hero-visual" aria-hidden="true">
