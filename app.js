@@ -10,6 +10,7 @@
   const MIN_GRADE = 1;
   const MAX_GRADE = 6;
   const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
+  const utf8Encoder = typeof TextEncoder !== "undefined" ? new TextEncoder() : null;
 
   const subjects = [
     {id:"thai",name:"ภาษาไทย",icon:"ก",desc:"อ่าน เขียน สื่อสาร"},
@@ -60,6 +61,7 @@
   }
 
   const safeDefault = () => ({completed:[],score:0,days:[],lastVisit:"",quizBest:0});
+  let storageOversizedOnLoad = false;
   let state = loadState();
   let activeSubject = null;
   let questionIndex = 0;
@@ -67,6 +69,13 @@
   let answered = false;
   let quizScore = 0;
   let toastTimer = null;
+
+  function getByteLength(str){
+    if(typeof str!=="string")return 0;
+    if(utf8Encoder)return utf8Encoder.encode(str).byteLength;
+    if(typeof Blob!=="undefined")return new Blob([str]).size;
+    return str.length*3;
+  }
 
   function todayKeyFrom(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
   function todayKey(){return todayKeyFrom(new Date());}
@@ -122,7 +131,11 @@
   function loadState(){
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if(typeof raw!=="string"||raw.length===0||raw.length>MAX_STORAGE_BYTES) return safeDefault();
+      if(typeof raw!=="string"||raw.length===0) return safeDefault();
+      if(getByteLength(raw)>MAX_STORAGE_BYTES){
+        storageOversizedOnLoad = true;
+        return safeDefault();
+      }
       const parsed = JSON.parse(raw);
       return sanitizeState(parsed);
     } catch (_) { return safeDefault(); }
@@ -130,15 +143,19 @@
 
   function saveState(){
     try {
-      state = sanitizeState(state);
-      const serialized = JSON.stringify(state);
-      if(serialized.length>MAX_STORAGE_BYTES){
-        showToast("ข้อมูลมีขนาดใหญ่เกินกำหนด ไม่สามารถบันทึกได้");
-        return;
+      const nextState = sanitizeState(state);
+      const serialized = JSON.stringify(nextState);
+      if(getByteLength(serialized)>MAX_STORAGE_BYTES){
+        showToast("ข้อมูลมีขนาดเกินกำหนด (64 KB) จึงไม่บันทึกทับข้อมูลเดิม");
+        return false;
       }
+      state = nextState;
       localStorage.setItem(STORAGE_KEY,serialized);
+      storageOversizedOnLoad = false;
+      return true;
     } catch (_) {
       showToast("ไม่สามารถบันทึกได้ในอุปกรณ์นี้ แต่ยังใช้งานต่อได้");
+      return false;
     }
   }
 
@@ -148,10 +165,11 @@
     clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove("show"),2600);
   }
 
-  function markVisit(){
+  function markVisit(skipSaveIfOversized = false){
     const today=todayKey();
     if(!state.days.includes(today)){state.days.push(today);if(state.days.length>MAX_DAYS)state.days=state.days.slice(-MAX_DAYS);}
-    state.lastVisit=today;saveState();
+    state.lastVisit=today;
+    if(!skipSaveIfOversized)saveState();
   }
 
   function renderStats(){
@@ -159,7 +177,7 @@
     $("#statScore").textContent=String(state.score);
     $("#statStreak").textContent=String(calculateStreak());
     $("#progressSummary").textContent=state.completed.length
-      ? `คุณเรียนจบแล้ว ${state.completed.length} บท และสะสม ${state.score} คะแนน เก่งขึ้นอีกก้าวแล้ว!`
+      ? `คุณเรียนจบแล้ว ${state.completed.length} บท และสะสม ${state.score} คะแนน (บันทึกในอุปกรณ์นี้เท่านั้น)`
       : "เริ่มเรียนบทแรกเพื่อสร้างสถิติของคุณ";
   }
 
@@ -352,11 +370,14 @@
 
   function resetData(){
     if(!window.confirm("ต้องการล้างคะแนนและประวัติการเรียนในอุปกรณ์นี้หรือไม่? การกระทำนี้ย้อนกลับไม่ได้"))return;
-    state=safeDefault();markVisit();renderStats();if(activeSubject)renderLessons(activeSubject);showToast("ล้างข้อมูลเรียบร้อย");
+    state=safeDefault();storageOversizedOnLoad=false;markVisit(false);renderStats();if(activeSubject)renderLessons(activeSubject);showToast("ล้างข้อมูลเรียบร้อย");
   }
 
   function init(){
-    markVisit();renderStats();renderSubjects();renderQuestion();calculateTools();
+    markVisit(storageOversizedOnLoad);renderStats();renderSubjects();renderQuestion();calculateTools();
+    if(storageOversizedOnLoad){
+      showToast("ข้อมูลที่บันทึกไว้มีขนาดเกิน 64 KB จึงใช้ค่าเริ่มต้นชั่วคราวโดยยังไม่ลบข้อมูลเดิม");
+    }
     $("#gradeSelect").addEventListener("change",()=>{if(activeSubject)renderLessons(activeSubject);});
     $("#subjectGrid").addEventListener("click",e=>{const card=e.target.closest("[data-subject]");if(card)renderLessons(card.dataset.subject);});
     $("#lessonList").addEventListener("click",e=>{const btn=e.target.closest("[data-lesson]");if(btn)openLesson(btn.dataset.lesson,btn.dataset.subject,btn.dataset.topic,btn.dataset.grade);});
